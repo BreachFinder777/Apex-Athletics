@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX ATHLETICS | Premium High-Performance Gym</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0a0a0a',
+                        neon: '#dfff00',
+                        charcoal: '#1a1a1a',
+                    },
+                    fontFamily: {
+                        heading: ['Bebas Neue', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .text-reveal {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .neon-glow:hover {
+            box-shadow: 0 0 20px rgba(223, 255, 0, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #dfff00; border-radius: 10px; }
+
+        .horizontal-section {
+            width: 300%;
+            display: flex;
+            flex-wrap: nowrap;
+        }
+
+        .step-content { display: none; }
+        .step-content.active { display: block; }
+
+        /* SVG Heartrate Animation */
+        #heartrate-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center mix-blend-difference">
+        <div class="text-2xl font-heading tracking-tighter text-white italic">APEX<span class="text-neon">.</span>ATHLETICS</div>
+        <div class="hidden md:flex gap-8 font-heading text-lg tracking-widest">
+            <a href="#about" class="hover:text-neon transition-colors">ABOUT</a>
+            <a href="#features" class="hover:text-neon transition-colors">TRAINING</a>
+            <a href="#gallery" class="hover:text-neon transition-colors">FACILITY</a>
+            <a href="#admission" class="text-neon border border-neon px-4 py-1 hover:bg-neon hover:text-dark transition-all">JOIN NOW</a>
+        </div>
+        <button id="menu-btn" class="md:hidden text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-dark z-[60] flex flex-col items-center justify-center gap-8 text-4xl font-heading opacity-0 pointer-events-none transition-all duration-500">
+        <button id="close-menu" class="absolute top-6 right-6 text-neon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <a href="#about" class="mobile-link hover:text-neon">ABOUT</a>
+        <a href="#features" class="mobile-link hover:text-neon">TRAINING</a>
+        <a href="#gallery" class="mobile-link hover:text-neon">FACILITY</a>
+        <a href="#admission" class="mobile-link text-neon">JOIN NOW</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-dark"></div>
+            <div class="w-full h-full opacity-30">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full">
+                    <defs>
+                        <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(223, 255, 0, 0.1)" stroke-width="0.5"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100" height="100" fill="url(#grid)" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-reveal font-heading text-[clamp(4rem,15vw,12rem)] leading-[0.85] italic font-black uppercase overflow-hidden">
+                <span class="block translate-y-full hero-text">Forge Your</span>
+                <span class="block translate-y-full hero-text text-neon">Ultimate Self</span>
+            </h1>
+            <p class="mt-8 text-lg md:text-xl font-light tracking-[0.3em] opacity-0 hero-subtext">ELITE PERFORMANCE • INDUSTRIAL STRENGTH • RECOVERY</p>
+            <div class="mt-12 opacity-0 hero-cta">
+                <a href="#admission" class="bg-neon text-dark font-heading text-2xl px-10 py-4 neon-glow transition-all inline-block skew-x-[-10deg]">
+                    <span class="block skew-x-[10deg]">JOIN THE ELITE</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+            <div class="w-[1px] h-12 bg-neon animate-pulse"></div>
+            <span class="text-[10px] tracking-widest uppercase">Scroll</span>
+        </div>
+    </section>
+
+    <!-- Heartrate SVG Path (Floats behind content) -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-10">
+        <svg viewBox="0 0 1440 800" class="w-full h-full">
+            <path id="heartrate-path" d="M0,400 L200,400 L230,300 L260,500 L290,400 L500,400 L530,200 L560,600 L590,400 L1000,400 L1030,350 L1060,450 L1090,400 L1440,400" fill="none" stroke="#dfff00" stroke-width="2" />
+        </svg>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <!-- Feature 1 -->
+            <div class="feature-card glass p-10 group relative overflow-hidden transition-transform hover:-translate-y-2">
+                <div class="mb-6 text-neon transition-transform duration-500 group-hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 .18-1.55a2 2 0 0 0-2-2.18h-4.36a2 2 0 0 0-2 2.18L10 22"/><path d="M14 2h-4"/><path d="m6 2 .18 1.55a2 2 0 0 1-2 2.18h-4.36a2 2 0 0 1-2-2.18L-2 2"/></svg>
+                </div>
+                <h3 class="font-heading text-4xl mb-4 italic">Olympic Lifting</h3>
+                <p class="text-white/60 leading-relaxed">Top-tier platforms, Eleiko plates, and expert coaching for competitive athletes and strength enthusiasts.</p>
+                <div class="absolute bottom-0 left-0 w-0 h-1 bg-neon transition-all duration-500 group-hover:w-full"></div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card glass p-10 group relative overflow-hidden transition-transform hover:-translate-y-2">
+                <div class="mb-6 text-neon transition-transform duration-500 group-hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </div>
+                <h3 class="font-heading text-4xl mb-4 italic">Personal Training</h3>
+                <p class="text-white/60 leading-relaxed">Data-driven hypertrophy and strength programming tailored to your unique biomechanics.</p>
+                <div class="absolute bottom-0 left-0 w-0 h-1 bg-neon transition-all duration-500 group-hover:w-full"></div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card glass p-10 group relative overflow-hidden transition-transform hover:-translate-y-2">
+                <div class="mb-6 text-neon transition-transform duration-500 group-hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5"/><path d="M17 12h5"/><path d="M12 2v5"/><path d="M12 17v5"/><path d="m4.93 4.93 3.54 3.54"/><path d="m15.53 15.53 3.54 3.54"/><path d="m4.93 19.07 3.54-3.54"/><path d="m15.53 8.47 3.54-3.54"/></svg>
+                </div>
+                <h3 class="font-heading text-4xl mb-4 italic">Recovery Spa</h3>
+                <p class="text-white/60 leading-relaxed">Infrared saunas, cold plunge pools, and percussion therapy to ensure you're ready for the next session.</p>
+                <div class="absolute bottom-0 left-0 w-0 h-1 bg-neon transition-all duration-500 group-hover:w-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Scroll Gallery -->
+    <section id="gallery" class="overflow-hidden bg-charcoal">
+        <div class="horizontal-container flex h-screen items-center">
+            <div class="flex-none w-screen h-full flex items-center justify-center p-12 relative overflow-hidden">
+                <h2 class="font-heading text-9xl md:text-[15rem] leading-none text-white italic opacity-20 absolute top-1/2 -translate-y-1/2 pointer-events-none">THE FACILITY</h2>
+                <div class="relative z-10 w-full max-w-4xl h-3/4 bg-neutral-800 grayscale hover:grayscale-0 transition-all duration-1000 overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1200" alt="Gym" class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110">
+                </div>
+            </div>
+            <div class="flex-none w-screen h-full flex items-center justify-center p-12">
+                <div class="relative z-10 w-full max-w-4xl h-3/4 bg-neutral-800 grayscale hover:grayscale-0 transition-all duration-1000 overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80&w=1200" alt="Gym" class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110">
+                </div>
+            </div>
+            <div class="flex-none w-screen h-full flex items-center justify-center p-12">
+                <div class="relative z-10 w-full max-w-4xl h-3/4 bg-neutral-800 grayscale hover:grayscale-0 transition-all duration-1000 overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef03a24b77?auto=format&fit=crop&q=80&w=1200" alt="Gym" class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admission Form Section -->
+    <section id="admission" class="py-32 px-6 flex items-center justify-center relative">
+        <div class="absolute top-0 right-0 p-20 opacity-10 pointer-events-none">
+            <div class="font-heading text-[20rem] text-neon italic leading-none">JOIN</div>
+        </div>
+        
+        <div class="w-full max-w-2xl glass p-8 md:p-16 relative z-10">
+            <div class="mb-12">
+                <div class="flex gap-4 mb-4">
+                    <div id="dot-1" class="h-2 w-12 bg-neon rounded-full"></div>
+                    <div id="dot-2" class="h-2 w-12 bg-white/20 rounded-full"></div>
+                    <div id="dot-3" class="h-2 w-12 bg-white/20 rounded-full"></div>
+                </div>
+                <h2 class="font-heading text-5xl italic uppercase">Secure Your Spot</h2>
+            </div>
+
+            <form id="multi-step-form">
+                <!-- Step 1 -->
+                <div class="step-content active" data-step="1">
+                    <div class="mb-8">
+                        <label class="block text-xs uppercase tracking-[0.2em] mb-3 text-white/50">Full Name</label>
+                        <input type="text" placeholder="JOHN DOE" class="w-full bg-white/5 border-b border-white/20 py-4 px-2 focus:border-neon outline-none transition-colors text-xl font-heading">
+                    </div>
+                    <button type="button" onclick="nextStep(2)" class="w-full py-4 border border-neon text-neon font-heading text-xl hover:bg-neon hover:text-dark transition-all">CONTINUE</button>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-content" data-step="2">
+                    <div class="mb-8">
+                        <label class="block text-xs uppercase tracking-[0.2em] mb-3 text-white/50">Fitness Goal</label>
+                        <select class="w-full bg-white/5 border-b border-white/20 py-4 px-2 focus:border-neon outline-none transition-colors text-xl font-heading appearance-none">
+                            <option value="">SELECT GOAL</option>
+                            <option value="strength">STRENGTH & POWER</option>
+                            <option value="hypertrophy">HYPERTROPHY</option>
+                            <option value="conditioning">ELITE CONDITIONING</option>
+                        </select>
+                    </div>
+                    <div class="flex gap-4">
+                        <button type="button" onclick="nextStep(1)" class="w-1/3 py-4 border border-white/20 text-white/50 font-heading text-xl">BACK</button>
+                        <button type="button" onclick="nextStep(3)" class="w-2/3 py-4 border border-neon text-neon font-heading text-xl hover:bg-neon hover:text-dark transition-all">NEXT</button>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-content" data-step="3">
+                    <div class="mb-8">
+                        <label class="block text-xs uppercase tracking-[0.2em] mb-3 text-white/50">Email Address</label>
+                        <input type="email" placeholder="YOU@EXAMPLE.COM" class="w-full bg-white/5 border-b border-white/20 py-4 px-2 focus:border-neon outline-none transition-colors text-xl font-heading">
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-neon text-dark font-heading text-2xl neon-glow">SUBMIT APPLICATION</button>
+                </div>
+            </form>
+
+            <div id="success-msg" class="hidden text-center py-10 animate-bounce">
+                <div class="text-neon mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3 class="font-heading text-4xl italic text-neon">WELCOME TO THE ELITE</h3>
+                <p class="mt-2 text-white/60">One of our coaches will reach out within 24 hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end gap-12">
+            <div>
+                <div class="text-6xl font-heading italic font-black tracking-tighter mb-4">APEX<span class="text-neon">.</span></div>
+                <p class="text-white/40 max-w-sm font-light">The standard in performance fitness. Industrial aesthetics meet world-class programming.</p>
+            </div>
+            
+            <div class="flex flex-col items-end gap-4">
+                <div class="flex gap-8 font-heading text-xl tracking-widest text-white/50">
+                    <a href="#" class="hover:text-neon">INSTAGRAM</a>
+                    <a href="#" class="hover:text-neon">TWITTER</a>
+                    <a href="#" class="hover:text-neon">YOUTUBE</a>
+                </div>
+                <div class="text-[10px] tracking-[0.4em] opacity-20">©2024 APEX ATHLETICS LTD. ALL RIGHTS RESERVED.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Smooth Scroll Simulation
+        window.onload = () => {
+            initAnimations();
+        };
+
+        function initAnimations() {
+            // Hero Text Reveal
+            const tl = gsap.timeline();
+            tl.to('.hero-text', {
+                y: 0,
+                duration: 1.2,
+                stagger: 0.2,
+                ease: 'power4.out'
+            })
+            .to('.hero-subtext', {
+                opacity: 0.5,
+                duration: 1,
+                ease: 'power2.out'
+            }, '-=0.5')
+            .to('.hero-cta', {
+                opacity: 1,
+                duration: 1,
+                ease: 'power2.out'
+            }, '-=0.8');
+
+            // Heartrate Scroll Sync
+            gsap.to('#heartrate-path', {
+                strokeDashoffset: 0,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "body",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1
+                }
+            });
+
+            // Feature Card Fade-ins
+            gsap.from('.feature-card', {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                scrollTrigger: {
+                    trigger: '#features',
+                    start: 'top 80%',
+                }
+            });
+
+            // Horizontal Scroll Gallery
+            const gallerySection = document.querySelector('.horizontal-container');
+            gsap.to(gallerySection, {
+                x: () => -(gallerySection.scrollWidth - window.innerWidth),
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#gallery",
+                    pin: true,
+                    scrub: 1,
+                    invalidateOnRefresh: true,
+                    end: () => "+=" + gallerySection.scrollWidth
+                }
+            });
+
+            // Parallax effect on gallery images
+            gsap.utils.toArray('.horizontal-container img').forEach(img => {
+                gsap.to(img, {
+                    x: -100,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: img,
+                        containerAnimation: gsap.getById("galleryScroll"), // if needed
+                        scrub: true
+                    }
+                });
+            });
+        }
+
+        // Navigation Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.onclick = () => {
+            mobileMenu.style.opacity = '1';
+            mobileMenu.style.pointerEvents = 'auto';
+            gsap.from('.mobile-link', {
+                y: 20,
+                opacity: 0,
+                stagger: 0.1,
+                delay: 0.3
+            });
+        };
+
+        closeBtn.onclick = () => {
+            mobileMenu.style.opacity = '0';
+            mobileMenu.style.pointerEvents = 'none';
+        };
+
+        // Form Logic
+        function nextStep(step) {
+            document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
+            document.querySelector(`[data-step="${step}"]`).classList.add('active');
+            
+            // Update dots
+            document.getElementById('dot-1').classList.replace(step >= 1 ? 'bg-white/20' : 'bg-neon', step >= 1 ? 'bg-neon' : 'bg-white/20');
+            document.getElementById('dot-2').classList.replace(step >= 2 ? 'bg-white/20' : 'bg-neon', step >= 2 ? 'bg-neon' : 'bg-white/20');
+            document.getElementById('dot-3').classList.replace(step >= 3 ? 'bg-white/20' : 'bg-neon', step >= 3 ? 'bg-neon' : 'bg-white/20');
+
+            gsap.from('.step-content.active', {
+                x: 20,
+                opacity: 0,
+                duration: 0.5
+            });
+        }
+
+        document.getElementById('multi-step-form').onsubmit = (e) => {
+            e.preventDefault();
+            document.getElementById('multi-step-form').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('hidden');
+            document.querySelector('h2').classList.add('hidden');
+        };
+
+        // Smooth Scroll anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.onclick = function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    gsap.to(window, {
+                        scrollTo: target.offsetTop,
+                        duration: 1.5,
+                        ease: "power4.inOut"
+                    });
+                    // Close menu if open
+                    mobileMenu.style.opacity = '0';
+                    mobileMenu.style.pointerEvents = 'none';
+                }
+            };
+        });
+    </script>
+</body>
+</html>
